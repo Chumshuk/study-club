@@ -1,0 +1,22 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+  font-family: "Segoe UI", sans-serif; color: #3b2a4a;
+  background: linear-gradient(135deg, #ffd6e8, #d6e4ff 60%, #e8d6ff);
+}
+header { text-align: center; padding: 24px 12px 8px; }
+header h1 { margin: 0; font-size: 2rem; }
+main { flex: 1; max-width: 720px; width: 100%; margin: 0 auto; padding: 12px; display: flex; flex-direction: column; }
+#chat {
+  flex: 1; min-height: 300px; max-height: 60vh; overflow-y: auto;
+  background: rgba(255,255,255,.7); border-radius: 20px; padding: 16px;
+  box-shadow: 0 8px 24px rgba(120,80,160,.15);
+}
+.msg { margin: 8px 0; padding: 10px 14px; border-radius: 16px; max-width: 85%; white-space: pre-wrap; line-height: 1.4; }
+.user { background: #b9a3ff; color: #fff; margin-left: auto; }
+.bot { background: #fff; border: 2px solid #ffc2dc; }
+#form { display: flex; gap: 8px; margin-top: 12px; }
+#input { flex: 1; padding: 14px; border-radius: 14px; border: 2px solid #c9b6ff; font-size: 1rem; }
+button { padding: 0 22px; border: 0; border-radius: 14px; background: #ff7eb6; color: #fff; font-size: 1rem; cursor: pointer; }
+button:disabled { opacity: .5; }
+footer { text-align: center; padding: 16px; font-size: .85rem; opacity: .7; }
