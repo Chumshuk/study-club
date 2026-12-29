@@ -1,4 +1,4 @@
-const WORKER_URL = "https://study-proxy.xxx.workers.dev"; // ← твой URL воркера
+const WORKER_URL = "https://shrill-cell-623cstudy-proxy.orynbasarramazan01.workers.dev";
 
 const chat = document.getElementById("chat");
 const form = document.getElementById("form");
