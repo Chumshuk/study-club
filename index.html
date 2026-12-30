@@ -1,26 +1,134 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="light">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Study Club ✨</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Waguri Study Club</title>
+  <meta name="description" content="Учись с ИИ-репетитором Вагури Каоруко: объяснения, тесты и карточки.">
+  <link rel="icon" href="avatar.png">
+  <script>
+    try {
+      var th = localStorage.getItem('wk_theme');
+      if (!th) th = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = th;
+    } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <link rel="stylesheet" href="style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="script.js"></script>
 </head>
 <body>
-  <header>
-    <h1>📚 Study Club</h1>
-    <p>Твой AI-репетитор. Спрашивай что угодно!</p>
-  </header>
+<div class="app" id="app">
+  <div class="scrim" id="scrim"></div>
 
-  <main>
-    <div id="chat"></div>
-    <form id="form">
-      <input id="input" placeholder="Напиши вопрос..." autocomplete="off" required>
-      <button type="submit">Отправить</button>
-    </form>
+  <!-- ========== БОКОВАЯ ПАНЕЛЬ ========== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-top">
+      <img class="logo" data-avatar alt="">
+      <button class="icon-btn" id="collapseBtn" data-i18n-title="toggleSidebar"><span data-icon="sidebar"></span></button>
+    </div>
+
+    <nav class="sb-nav">
+      <button class="nav-item" id="newChatBtn"><span data-icon="edit"></span><span data-i18n="newChat"></span></button>
+      <button class="nav-item" id="searchBtn"><span data-icon="search"></span><span data-i18n="search"></span></button>
+      <button class="nav-item" id="notesBtn"><span data-icon="notes"></span><span data-i18n="notes"></span></button>
+    </nav>
+
+    <div class="sb-list" id="chatList"></div>
+
+    <div class="sb-bottom">
+      <a class="nav-item" id="discordLink" href="#" target="_blank" rel="noopener" hidden><span data-icon="discord"></span><span data-i18n="discord"></span></a>
+      <button class="nav-item" id="langBtn"><span data-icon="globe"></span><span id="langName"></span></button>
+      <p class="sb-hint" data-i18n="hint"></p>
+      <button class="btn primary block" id="exportBtn"><span data-icon="download" data-size="18"></span><span data-i18n="export"></span></button>
+      <button class="btn outline block" id="clearBtn" data-i18n="clearAll"></button>
+    </div>
+  </aside>
+
+  <!-- ========== ОСНОВНАЯ ОБЛАСТЬ ========== -->
+  <main class="main" id="main">
+    <div class="petals" id="petals" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <button class="icon-btn when-hidden" id="openSidebar" data-i18n-title="toggleSidebar"><span data-icon="sidebar"></span></button>
+      <button class="icon-btn when-hidden" id="newChatTop" data-i18n-title="newChat"><span data-icon="edit"></span></button>
+    </header>
+
+    <!-- Чат -->
+    <section class="view empty" id="chatView">
+      <div class="scroll" id="scroll"><div class="messages" id="messages"></div></div>
+
+      <div class="hero" id="hero">
+        <div class="hero-ava-wrap" id="heroAva"><img class="hero-ava" data-avatar alt="Вагури Каоруко"></div>
+        <h1 data-i18n="heroTitle"></h1>
+        <p data-i18n="heroText"></p>
+      </div>
+
+      <div class="composer-wrap">
+        <form class="composer" id="form" autocomplete="off">
+          <button type="button" class="icon-btn" id="attachBtn" data-i18n-title="attach"><span data-icon="clip"></span></button>
+          <input type="file" id="file" accept="image/*" hidden>
+          <div class="comp-mid">
+            <div class="preview" id="preview" hidden>
+              <img id="previewImg" alt="">
+              <button type="button" id="previewDel" class="preview-del"><span data-icon="x" data-size="14"></span></button>
+            </div>
+            <textarea id="input" rows="1" data-i18n-ph="ph" maxlength="4000"></textarea>
+          </div>
+          <button type="submit" class="send" id="sendBtn" disabled data-i18n-title="send"><span data-icon="arrowUp"></span></button>
+        </form>
+        <div class="chips" id="chips"></div>
+      </div>
+    </section>
+
+    <!-- Заметки -->
+    <section class="view notes" id="notesView" hidden>
+      <div class="notes-wrap">
+        <h2 data-i18n="notesTitle"></h2>
+        <form class="note-form" id="noteForm">
+          <textarea id="noteInput" rows="3" data-i18n-ph="notesPh"></textarea>
+          <button class="btn primary" type="submit" data-i18n="add"></button>
+        </form>
+        <div class="notes-list" id="notesList"></div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <span data-i18n="disclaimer"></span>
+      <button class="link" id="privacyBtn" data-i18n="privacy"></button>
+    </footer>
   </main>
 
-  <footer>Сделано с ❤️ на GitHub Pages</footer>
-  <script src="script.js"></script>
+  <button class="theme-btn" id="themeBtn" aria-label="Theme">
+    <span class="ic-moon" data-icon="moon" data-size="18"></span>
+    <span class="ic-sun" data-icon="sun" data-size="18"></span>
+  </button>
+</div>
+
+<!-- Поиск -->
+<div class="modal" id="searchModal" hidden>
+  <div class="modal-card">
+    <div class="modal-search">
+      <span data-icon="search"></span>
+      <input id="searchInput" data-i18n-ph="searchPh" autocomplete="off">
+    </div>
+    <div class="results" id="searchResults"></div>
+  </div>
+</div>
+
+<!-- Информация -->
+<div class="modal" id="infoModal" hidden>
+  <div class="modal-card info">
+    <h3 id="infoTitle"></h3>
+    <p id="infoBody"></p>
+    <button class="btn primary" id="infoClose" data-i18n="close"></button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
 </body>
 </html>
